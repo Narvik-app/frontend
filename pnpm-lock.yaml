@@ -237,8 +237,8 @@ importers:
         specifier: ^8.2.1
         version: 8.2.1
       chart.js:
-        specifier: ^4.6.2
-        version: 4.6.2
+        specifier: ^4.6.3
+        version: 4.6.3
       clipboardy:
         specifier: ^5.3.2
         version: 5.3.2
@@ -277,7 +277,7 @@ importers:
         version: 3.1.2(@popperjs/core@2.11.8)(vue@3.5.46(typescript@6.0.3))
       vue-chartjs:
         specifier: ^5.3.7
-        version: 5.3.7(chart.js@4.6.2)(vue@3.5.46(typescript@6.0.3))
+        version: 5.3.7(chart.js@4.6.3)(vue@3.5.46(typescript@6.0.3))
       vue-qrcode-reader:
         specifier: ^5.7.3
         version: 5.7.3
@@ -3358,8 +3358,8 @@ packages:
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
 
-  chart.js@4.6.2:
-    resolution: {integrity: sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==}
+  chart.js@4.6.3:
+    resolution: {integrity: sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==}
     engines: {pnpm: '>=12'}
 
   chokidar@5.0.0:
@@ -9845,7 +9845,7 @@ snapshots:
 
   change-case@5.4.4: {}
 
-  chart.js@4.6.2:
+  chart.js@4.6.3:
     dependencies:
       '@kurkle/color': 0.6.6
 
@@ -13266,9 +13266,9 @@ snapshots:
     dependencies:
       ufo: 1.6.4
 
-  vue-chartjs@5.3.7(chart.js@4.6.2)(vue@3.5.46(typescript@6.0.3)):
+  vue-chartjs@5.3.7(chart.js@4.6.3)(vue@3.5.46(typescript@6.0.3)):
     dependencies:
-      chart.js: 4.6.2
+      chart.js: 4.6.3
       vue: 3.5.46(typescript@6.0.3)
 
   vue-component-type-helpers@3.3.14: {}
