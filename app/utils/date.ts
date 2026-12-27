@@ -53,7 +53,7 @@ export function formatTimeReadable(date?: string): string | null {
   return new Date(date).toLocaleString('fr-FR', {hour: '2-digit', minute: '2-digit'});
 }
 
-export function formatDateInput(value?: string): string | null {
+export function formatDateInput(value?: Date | string | null): string | null {
   if (!value) {
     return null;
   }

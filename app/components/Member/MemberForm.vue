@@ -5,7 +5,7 @@ import type {Member} from "~/types/api/item/clubDependent/member";
 import type {Season} from "~/types/api/item/season";
 import MemberQuery from "~/composables/api/query/clubDependent/MemberQuery";
 import dayjs from "dayjs";
-import {formatDateTimeInput} from "~/utils/date";
+import {formatDateInput, formatDateTimeInput} from "~/utils/date";
 
 const props = defineProps({
   item: {
@@ -73,8 +73,11 @@ async function submitItem() {
   isUpdating.value = true
   const isCreate = !item.value.uuid
 
+  const birthday = item.value.birthday
   const payload: Member = {
     ...item.value,
+    // Date only: a picked Date is the local day, an unchanged value is the API string (keep its day as is)
+    birthday: birthday instanceof Date ? formatDateInput(birthday) : birthday?.slice(0, 10) ?? null,
     medicalCertificateExpiration: formatDateTimeInput(item.value.medicalCertificateExpiration),
   }
 

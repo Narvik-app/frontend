@@ -27,7 +27,7 @@ export interface Member extends UuidItem, ClubLinkedItem {
   lastname?: string;
   fullName?: string;
   gender?: string;
-  birthday?: Date;
+  birthday?: Date|string|null;
   blacklisted?: boolean;
   postal1?: string;
   postal2?: string;
