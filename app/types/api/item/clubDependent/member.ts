@@ -16,7 +16,7 @@ export interface Member extends UuidItem, ClubLinkedItem {
   role?: ClubRole
   linkedEmail?: string
 
-  medicalCertificateExpiration?: Date|null;
+  medicalCertificateExpiration?: Date|string|null;
   medicalCertificateStatus?: string
   clubNewsletter?: boolean
   permissionTemplate?: PermissionTemplate | null;

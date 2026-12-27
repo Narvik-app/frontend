@@ -4,7 +4,7 @@ import type {FormError} from "#ui/types";
 import ClubQuery from "~/composables/api/query/ClubQuery";
 import type {SelfWriteClub, WriteClub} from "~/types/api/item/club";
 import {clubPlugins} from "~/types/api/item/club";
-import {formatDateReadable} from "~/utils/date";
+import {formatDateReadable, formatDateTimeInput} from "~/utils/date";
 
 const props = defineProps({
   item: {
@@ -69,7 +69,7 @@ async function submitItem() {
   // We recreate the payload so we don't edit the settings, badgerToken, ...
   let payload: WriteClub|SelfWriteClub = {
     name: item.value.name,
-    renewDate: item.value.renewDate ?? null,
+    renewDate: formatDateTimeInput(item.value.renewDate),
     presencesEnabled: item.value.presencesEnabled,
     salesEnabled: item.value.salesEnabled,
     loansEnabled: item.value.loansEnabled,

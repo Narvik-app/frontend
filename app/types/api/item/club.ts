@@ -107,8 +107,8 @@ interface _Club extends UuidItem, TimestampItem {
   badgerToken?: string
   comment?: string
   settings?: ClubSetting
-  renewDate?: Date|null
-  deletionDate?: Date|null
+  renewDate?: Date|string|null
+  deletionDate?: Date|string|null
   address?: string
   zipCode?: number
   city?: string

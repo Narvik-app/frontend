@@ -61,6 +61,15 @@ export function formatDateInput(value?: string): string | null {
   return dayjs(value).format("YYYY-MM-DD");
 }
 
+/** Datetime sent to the API: UTC, without the milliseconds of toISOString() that the backend format (RFC 3339) rejects. */
+export function formatDateTimeInput(value?: Date | string | null): string | null {
+  if (!value) {
+    return null;
+  }
+
+  return dayjs(value).toISOString().replace(/\.\d{3}Z$/, "Z");
+}
+
 /** Appends date[after]/date[before] (or the current-season/previous-season filter) to a URLSearchParams, matching PresentMemberList's convention. */
 export function appendDateRangeParams(urlParams: URLSearchParams, range?: DateRange | DateRangeFilter): void {
   if (!range) return

@@ -8,6 +8,7 @@ import LoanRecordingTypeQuery from '~/composables/api/query/clubDependent/plugin
 import {useSellerSelect} from '~/composables/useSellerSelect'
 import type {SelectApiItem} from '~/types/select'
 import {getMemberDisplayName} from '~/utils/string'
+import {formatDateTimeInput} from '~/utils/date'
 
 const props = defineProps({
   loanItem: {
@@ -74,10 +75,10 @@ async function submit() {
     recordingType: selectedType.value?.item?.['@id'] ?? null,
     author: sellerSelected.value?.item?.['@id'] ?? null,
     description: description.value.trim() || null,
-    date: props.recording?.date ?? new Date().toISOString(),
+    date: formatDateTimeInput(props.recording?.date ?? new Date()),
   }
   if (props.dateEditable && selectedDate.value) {
-    payload.date = selectedDate.value.toISOString()
+    payload.date = formatDateTimeInput(selectedDate.value)
   }
   const {created, updated, error} = isEditing.value
     ? await recordingQuery.patch(props.recording!, payload)

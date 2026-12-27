@@ -10,7 +10,7 @@ import type {SalePaymentTerminal} from "~/types/api/item/clubDependent/plugin/sa
 import {SalePaymentTerminalCheckoutStatus} from "~/types/api/item/clubDependent/plugin/sale/salePaymentTerminal";
 import {useSaleStore} from "~/stores/useSaleStore";
 import {useCartStore} from "~/stores/useCartStore";
-import {formatDate} from "~/utils/date";
+import {formatDate, formatDateTimeInput} from "~/utils/date";
 import dayjs from "dayjs";
 import {convertUuidToUrlUuid} from "~/utils/resource";
 import {print} from "~/utils/browser";
@@ -138,7 +138,7 @@ definePageMeta({
       returningLoanItemUuid.value = undefined
       return
     }
-    const {error} = await loanQuery.patch(openLoans[0], {endDate: new Date().toISOString()})
+    const {error} = await loanQuery.patch(openLoans[0], {endDate: formatDateTimeInput(new Date())})
     returningLoanItemUuid.value = undefined
     if (error) {
       toast.add({color: 'error', title: 'Erreur lors du retour', description: error.message})
