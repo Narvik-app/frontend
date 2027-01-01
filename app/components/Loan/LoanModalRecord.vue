@@ -7,6 +7,7 @@ import LoanQuery from '~/composables/api/query/clubDependent/plugin/loan/LoanQue
 import SearchMember from '~/components/Member/SearchMember.vue'
 import {useSellerSelect} from '~/composables/useSellerSelect'
 import {getMemberDisplayName} from '~/utils/string'
+import {formatDateTimeInput} from '~/utils/date'
 import {buildLoanCartItem, hasLoanFee} from '~/utils/loan'
 import {useCartStore} from '~/stores/useCartStore'
 
@@ -71,8 +72,8 @@ async function submit() {
     comment: comment.value.trim() || null,
   }
   if (props.dateEditable) {
-    if (startDate.value) payload.startDate = startDate.value.toISOString()
-    payload.endDate = endDate.value ? endDate.value.toISOString() : null
+    if (startDate.value) payload.startDate = formatDateTimeInput(startDate.value)
+    payload.endDate = formatDateTimeInput(endDate.value)
   }
   const {created, updated, error} = isEditing.value
     ? await loanQuery.patch(props.loan!, payload)

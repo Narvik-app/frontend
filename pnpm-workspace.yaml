@@ -4,3 +4,8 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   vue-demi: true
+permissions:
+  '@nuxtjs/seo':
+    skills: true
+  '@unhead/vue':
+    skills: true

@@ -8,6 +8,7 @@ import {useSelfUserStore} from '~/stores/useSelfUser'
 import {Permission} from '~/types/api/permissions'
 import {print} from '~/utils/browser'
 import LoanModalRecord from '~/components/Loan/LoanModalRecord.vue'
+import {formatDateTimeInput} from '~/utils/date'
 import {loadImageBase64} from '~/utils/file'
 import {effectiveLoanItemStatus, groupLoanItemsByCategory} from '~/utils/loan'
 
@@ -72,7 +73,7 @@ async function returnItemLoan(item: LoanItem) {
     returningItemUuid.value = undefined
     return
   }
-  const {error} = await loanQuery.patch(openLoans[0], {endDate: new Date().toISOString()})
+  const {error} = await loanQuery.patch(openLoans[0], {endDate: formatDateTimeInput(new Date())})
   returningItemUuid.value = undefined
   if (error) {
     toast.add({color: 'error', title: 'Erreur lors du retour', description: error.message})

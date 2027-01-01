@@ -14,7 +14,7 @@ import LoanModalRecord from '~/components/Loan/LoanModalRecord.vue'
 import LoanRecordingForm from '~/components/Loan/LoanRecordingForm.vue'
 import type {ChartDataField, ChartLineData} from '~/utils/chart'
 import dayjs from 'dayjs'
-import {formatDate, formatDateTime} from '~/utils/date'
+import {formatDate, formatDateTime, formatDateTimeInput} from '~/utils/date'
 import {effectiveLoanItemStatus, LOAN_ITEM_STATUS_COLORS, LOAN_ITEM_STATUS_LABELS} from '~/utils/loan'
 
 definePageMeta({layout: 'loan'})
@@ -165,7 +165,7 @@ async function loadRecordings() {
 }
 
 async function returnLoan(loan: Loan) {
-  const {error} = await loanQuery.patch(loan, {endDate: new Date().toISOString()})
+  const {error} = await loanQuery.patch(loan, {endDate: formatDateTimeInput(new Date())})
   if (error) {
     toast.add({color: 'error', title: 'Erreur lors du retour', description: error.message})
     return

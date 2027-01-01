@@ -53,12 +53,21 @@ export function formatTimeReadable(date?: string): string | null {
   return new Date(date).toLocaleString('fr-FR', {hour: '2-digit', minute: '2-digit'});
 }
 
-export function formatDateInput(value?: string): string | null {
+export function formatDateInput(value?: Date | string | null): string | null {
   if (!value) {
     return null;
   }
 
   return dayjs(value).format("YYYY-MM-DD");
+}
+
+/** Datetime sent to the API: UTC, without the milliseconds of toISOString() that the backend format (RFC 3339) rejects. */
+export function formatDateTimeInput(value?: Date | string | null): string | null {
+  if (!value) {
+    return null;
+  }
+
+  return dayjs(value).toISOString().replace(/\.\d{3}Z$/, "Z");
 }
 
 /** Appends date[after]/date[before] (or the current-season/previous-season filter) to a URLSearchParams, matching PresentMemberList's convention. */

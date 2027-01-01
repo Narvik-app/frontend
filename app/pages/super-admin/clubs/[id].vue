@@ -5,7 +5,7 @@ import type {Club} from "~/types/api/item/club";
 import ClubQuery from "~/composables/api/query/ClubQuery";
 import ClubSettingQuery from "~/composables/api/query/clubDependent/ClubSettingQuery";
 import FileQuery from "~/composables/api/query/FileQuery";
-import {formatDateReadable} from "~/utils/date";
+import {formatDateReadable, formatDateTimeInput} from "~/utils/date";
 import dayjs from "dayjs";
 import ModalClubSelectRenewDate from "~/components/Modal/Club/ModalClubSelectRenewDate.vue";
 import {convertUuidToUrlUuid} from "~/utils/resource";
@@ -239,7 +239,7 @@ loadClubUsers()
                            if (!club) {
                              return
                            }
-                           await clubQuery.patch(club, { renewDate: date ?? null })
+                           await clubQuery.patch(club, { renewDate: formatDateTimeInput(date) })
                            await loadItem()
                          }
                        })"
@@ -259,7 +259,7 @@ loadClubUsers()
                            if (!club) {
                              return
                           }
-                          await clubQuery.patch(club, { deletionDate: date ?? null })
+                          await clubQuery.patch(club, { deletionDate: formatDateTimeInput(date) })
                           await loadItem()
                         }
                       })"

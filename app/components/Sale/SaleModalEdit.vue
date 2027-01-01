@@ -9,6 +9,7 @@ import {useSaleStore} from "~/stores/useSaleStore";
 import SalePaymentModeQuery from "~/composables/api/query/clubDependent/plugin/sale/SalePaymentModeQuery";
 import type {SelectApiItem} from "~/types/select";
 import type {SalePaymentMode} from "~/types/api/item/clubDependent/plugin/sale/salePaymentMode";
+import {formatDateTimeInput} from "~/utils/date";
 
 const props = defineProps(
   {
@@ -67,7 +68,7 @@ async function updateSale() {
 
   const payload: Sale = {
     comment: sale.comment,
-    createdAt: sale.createdAt
+    createdAt: formatDateTimeInput(sale.createdAt) ?? undefined
   }
 
   if (paymentModeValue.value) {
